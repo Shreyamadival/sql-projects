@@ -1,0 +1,278 @@
+create database majoreprojects;
+use majoreprojects;
+
+CREATE TABLE Customerss (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    address VARCHAR(255)
+);
+
+
+CREATE TABLE Productss(
+    product_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR(50),
+    price DECIMAL(10,2) NOT NULL,
+    stock_quantity INT DEFAULT 0
+);
+
+
+CREATE TABLE Orderss (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    status VARCHAR(20) CHECK (status IN ('Pending', 'Shipped', 'Delivered', 'Cancelled')),
+    FOREIGN KEY (customer_id) REFERENCES Customerss(customer_id)
+);
+
+
+CREATE TABLE Order_Itemss (
+    order_item_id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT CHECK (quantity > 0),
+    price DECIMAL(10,2),
+    FOREIGN KEY (order_id) REFERENCES Orderss(order_id),
+    FOREIGN KEY (product_id) REFERENCES Productss(product_id)
+);
+
+
+CREATE TABLE Paymentss (
+    payment_id INT PRIMARY KEY,
+    order_id INT,
+    payment_date DATE,
+    amount DECIMAL(10,2),
+    method VARCHAR(50),
+    FOREIGN KEY (order_id) REFERENCES Orderss(order_id)
+);
+
+
+CREATE TABLE Reviewss (
+    review_id INT PRIMARY KEY,
+    product_id INT,
+    customer_id INT,
+    rating INT CHECK (rating BETWEEN 1 AND 5),
+    comment VARCHAR(255),
+    review_date DATE,
+    FOREIGN KEY (product_id) REFERENCES Productss(product_id),
+    FOREIGN KEY (customer_id) REFERENCES Customerss(customer_id)
+);
+
+INSERT INTO Customerss (customer_id, name, email, phone, address) VALUES
+(1, 'shreya', 'shreya.madival@example.com', '9123456780', '12 MG Road, Delhi'),
+(2, 'anu', 'anu.verma@example.com', '9123456781', '45 Park Street, Kolkata'),
+(3, 'tanu', 'tanu.mehta@example.com', '9123456782', '78 Anna Salai, Chennai'),
+(4, 'deepu', 'deepu.iyer@example.com', '9123456783', '34 Brigade Road, Bangalore'),
+(5, 'Karan Gupta', 'karan.gupta@example.com', '9123456784', '56 FC Road, Pune'),
+(6, 'Ananya Reddy', 'ananya.reddy@example.com', '9123456785', '89 Banjara Hills, Hyderabad'),
+(7, 'Vikram Singh', 'vikram.singh@example.com', '9123456786', '22 Sector 17, Chandigarh'),
+(8, 'Neha Nair', 'neha.nair@example.com', '9123456787', '67 Marine Drive, Mumbai'),
+(9, 'Arjun Das', 'arjun.das@example.com', '9123456788', '14 Howrah Bridge Road, Kolkata'),
+(10, 'Meera Kapoor', 'meera.kapoor@example.com', '9123456789', '89 Malviya Nagar, Delhi'),
+(11, 'Rahul Joshi', 'rahul.joshi@example.com', '9123456790', '23 Connaught Place, Delhi'),
+(12, 'Pooja Mishra', 'pooja.mishra@example.com', '9123456791', '76 Law Garden, Ahmedabad'),
+(13, 'Siddharth Rao', 'siddharth.rao@example.com', '9123456792', '19 MG Road, Bangalore'),
+(14, 'Divya Menon', 'divya.menon@example.com', '9123456793', '34 Lulu Mall, Kochi'),
+(15, 'Aditya Malhotra', 'aditya.malhotra@example.com', '9123456794', '55 Sector 21, Noida'),
+(16, 'Kavya Pillai', 'kavya.pillai@example.com', '9123456795', '90 Juhu Beach Road, Mumbai'),
+(17, 'Nikhil Sinha', 'nikhil.sinha@example.com', '9123456796', '12 Ashok Nagar, Patna'),
+(18, 'Ritika Banerjee', 'ritika.banerjee@example.com', '9123456797', '65 Ballygunge, Kolkata'),
+(19, 'Manish Chawla', 'manish.chawla@example.com', '9123456798', '77 Rajouri Garden, Delhi'),
+(20, 'Ishita Kulkarni', 'ishita.kulkarni@example.com', '9123456799', '45 Shivajinagar, Pune'),
+(21, 'Harsh Vardhan', 'harsh.vardhan@example.com', '9123456800', '23 Salt Lake, Kolkata'),
+(22, 'Shreya Ghosh', 'shreya.ghosh@example.com', '9123456801', '99 Sector 62, Noida'),
+(23, 'Mohit Bhatia', 'mohit.bhatia@example.com', '9123456802', '10 Karol Bagh, Delhi'),
+(24, 'Anjali Jain', 'anjali.jain@example.com', '9123456803', '70 GT Road, Kanpur'),
+(25, 'Deepak Yadav', 'deepak.yadav@example.com', '9123456804', '34 Civil Lines, Lucknow'),
+(26, 'Simran Arora', 'simran.arora@example.com', '9123456805', '85 Sector 15, Gurgaon'),
+(27, 'Varun Chopra', 'varun.chopra@example.com', '9123456806', '19 Model Town, Ludhiana'),
+(28, 'Pallavi Saxena', 'pallavi.saxena@example.com', '9123456807', '63 Charbagh, Lucknow'),
+(29, 'Rajat Khanna', 'rajat.khanna@example.com', '9123456808', '78 Malad West, Mumbai'),
+(30, 'Tanya Aggarwal', 'tanya.aggarwal@example.com', '9123456809', '44 Boring Road, Patna'),
+(31, 'Akash Prasad', 'akash.prasad@example.com', '9123456810', '15 Hazratganj, Lucknow'),
+(32, 'Sanya Mathur', 'sanya.mathur@example.com', '9123456811', '92 Saket, Delhi'),
+(33, 'Vivek Tripathi', 'vivek.tripathi@example.com', '9123456812', '58 Alambagh, Lucknow'),
+(34, 'Nisha Rawat', 'nisha.rawat@example.com', '9123456813', '81 Sector 14, Gurgaon'),
+(35, 'Gaurav Bansal', 'gaurav.bansal@example.com', '9123456814', '37 Connaught Place, Delhi'),
+(36, 'Roshni Desai', 'roshni.desai@example.com', '9123456815', '66 SG Highway, Ahmedabad'),
+(37, 'Amitabh Patil', 'amitabh.patil@example.com', '9123456816', '33 JM Road, Pune'),
+(38, 'Sonal Shetty', 'sonal.shetty@example.com', '9123456817', '18 Koramangala, Bangalore'),
+(39, 'Parth Anand', 'parth.anand@example.com', '9123456818', '50 Powai, Mumbai'),
+(40, 'Mira Fernandes', 'mira.fernandes@example.com', '9123456819', '21 Panjim City, Goa');
+
+
+INSERT INTO Productss (product_id, name, category, price, stock_quantity) VALUES
+(1, 'iPhone 15', 'Electronics', 79999, 25),
+(2, 'Samsung Galaxy S23', 'Electronics', 69999, 30),
+(3, 'Sony Headphones WH-1000XM5', 'Electronics', 29999, 40),
+(4, 'HP Pavilion Laptop', 'Electronics', 65000, 15),
+(5, 'Dell Inspiron Laptop', 'Electronics', 72000, 20),
+(6, 'Nike Running Shoes', 'Fashion', 4500, 60),
+(7, 'Adidas Sneakers', 'Fashion', 3800, 55),
+(8, 'Puma Sports Jacket', 'Fashion', 3200, 45),
+(9, 'Levi’s Jeans', 'Fashion', 2800, 70),
+(10, 'Ray-Ban Sunglasses', 'Fashion', 6500, 35),
+(11, 'Wooden Dining Table', 'Home', 15000, 12),
+(12, 'Recliner Sofa', 'Home', 22000, 8),
+(13, 'Ceiling Fan', 'Home', 3500, 50),
+(14, 'LED Tube Light', 'Home', 1200, 100),
+(15, 'Microwave Oven', 'Home', 11000, 20),
+(16, 'The Alchemist', 'Books', 499, 120),
+(17, 'Atomic Habits', 'Books', 599, 90),
+(18, 'Rich Dad Poor Dad', 'Books', 399, 80),
+(19, 'Wings of Fire', 'Books', 450, 70),
+(20, 'Python Programming', 'Books', 799, 60),
+(21, 'Cricket Bat SS Master', 'Sports', 3500, 25),
+(22, 'Football Adidas Tango', 'Sports', 2000, 40),
+(23, 'Yonex Badminton Racket', 'Sports', 2500, 35),
+(24, 'Table Tennis Set', 'Sports', 1500, 50),
+(25, 'Gym Dumbbell Set', 'Sports', 5000, 20),
+(26, 'Smart Watch Apple', 'Electronics', 29999, 22),
+(27, 'Smart Watch Samsung', 'Electronics', 19999, 28),
+(28, 'Bluetooth Speaker JBL', 'Electronics', 4500, 40),
+(29, 'Power Bank MI 20000mAh', 'Electronics', 2500, 65),
+(30, 'Canon DSLR Camera', 'Electronics', 55000, 12),
+(31, 'Women Kurti FabIndia', 'Fashion', 1500, 80),
+(32, 'Men Formal Shirt Van Heusen', 'Fashion', 2200, 70),
+(33, 'Silk Saree', 'Fashion', 7500, 30),
+(34, 'Wall Clock Titan', 'Home', 2000, 55),
+(35, 'Study Chair', 'Home', 6000, 25);
+
+
+INSERT INTO Orderss (order_id, customer_id, order_date, status) VALUES
+(1, 5, '2025-01-10', 'Pending'),
+(2, 12, '2025-01-15', 'Shipped'),
+(3, 8, '2025-01-20', 'Delivered'),
+(4, 19, '2025-01-25', 'Cancelled'),
+(5, 7, '2025-02-01', 'Pending'),
+(6, 3, '2025-02-05', 'Delivered'),
+(7, 15, '2025-02-12', 'Shipped'),
+(8, 22, '2025-02-18', 'Pending'),
+(9, 30, '2025-02-25', 'Delivered'),
+(10, 2, '2025-03-01', 'Pending'),
+(11, 28, '2025-03-08', 'Shipped'),
+(12, 10, '2025-03-14', 'Delivered'),
+(13, 33, '2025-03-20', 'Pending'),
+(14, 16, '2025-03-25', 'Cancelled'),
+(15, 9, '2025-04-02', 'Delivered'),
+(16, 18, '2025-04-10', 'Shipped'),
+(17, 24, '2025-04-15', 'Pending'),
+(18, 6, '2025-04-22', 'Delivered'),
+(19, 20, '2025-05-01', 'Shipped'),
+(20, 1, '2025-05-07', 'Pending'),
+(21, 13, '2025-05-15', 'Delivered'),
+(22, 27, '2025-05-20', 'Pending'),
+(23, 36, '2025-06-01', 'Shipped'),
+(24, 11, '2025-06-08', 'Delivered'),
+(25, 25, '2025-06-15', 'Cancelled'),
+(26, 32, '2025-07-01', 'Pending'),
+(27, 40, '2025-07-10', 'Shipped'),
+(28, 21, '2025-07-18', 'Delivered'),
+(29, 17, '2025-08-01', 'Pending'),
+(30, 4, '2025-08-15', 'Delivered');
+
+
+INSERT INTO Order_Itemss (order_item_id, order_id, product_id, quantity, price) VALUES
+(1, 1, 1, 1, 79999),
+(2, 1, 6, 2, 9000),
+(3, 2, 2, 1, 69999),
+(4, 3, 3, 1, 29999),
+(5, 3, 10, 1, 6500),
+(6, 4, 5, 1, 72000),
+(7, 5, 7, 2, 7600),
+(8, 6, 8, 1, 3200),
+(9, 6, 9, 2, 5600),
+(10, 7, 4, 1, 65000),
+(11, 8, 11, 1, 15000),
+(12, 9, 12, 1, 22000),
+(13, 10, 14, 2, 2400),
+(14, 11, 16, 1, 499),
+(15, 12, 17, 1, 599),
+(16, 13, 18, 2, 798),
+(17, 14, 19, 1, 450),
+(18, 15, 20, 1, 799),
+(19, 16, 21, 1, 3500),
+(20, 17, 22, 2, 4000),
+(21, 18, 23, 1, 2500),
+(22, 19, 24, 3, 4500),
+(23, 20, 25, 1, 5000),
+(24, 21, 26, 1, 29999),
+(25, 22, 27, 1, 19999),
+(26, 23, 28, 2, 9000),
+(27, 24, 29, 1, 2500),
+(28, 25, 30, 1, 55000),
+(29, 26, 31, 2, 3000),
+(30, 27, 35, 1, 6000);
+
+
+INSERT INTO Paymentss(payment_id, order_id, payment_date, amount, method) VALUES
+(1, 1, '2025-01-11', 88999, 'Credit Card'),
+(2, 2, '2025-01-16', 69999, 'UPI'),
+(3, 3, '2025-01-21', 36499, 'PayPal'),
+(4, 4, '2025-01-26', 72000, 'Credit Card'),
+(5, 5, '2025-02-02', 7600, 'UPI'),
+(6, 6, '2025-02-06', 8800, 'NetBanking'),
+(7, 7, '2025-02-13', 65000, 'Credit Card'),
+(8, 8, '2025-02-19', 15000, 'PayPal'),
+(9, 9, '2025-02-26', 22000, 'UPI'),
+(10, 10, '2025-03-02', 2400, 'NetBanking'),
+(11, 11, '2025-03-09', 499, 'UPI'),
+(12, 12, '2025-03-15', 599, 'Credit Card'),
+(13, 13, '2025-03-21', 798, 'PayPal'),
+(14, 14, '2025-03-26', 450, 'Credit Card'),
+(15, 15, '2025-04-03', 799, 'UPI'),
+(16, 16, '2025-04-11', 3500, 'Credit Card'),
+(17, 17, '2025-04-16', 4000, 'PayPal'),
+(18, 18, '2025-04-23', 2500, 'NetBanking'),
+(19, 19, '2025-05-02', 4500, 'UPI'),
+(20, 20, '2025-05-08', 5000, 'Credit Card'),
+(21, 21, '2025-05-16', 29999, 'UPI'),
+(22, 22, '2025-05-21', 19999, 'PayPal'),
+(23, 23, '2025-06-02', 9000, 'Credit Card'),
+(24, 24, '2025-06-09', 2500, 'UPI'),
+(25, 25, '2025-06-16', 55000, 'Credit Card');
+
+INSERT INTO Reviewss (review_id, product_id, customer_id, rating, comment, review_date) VALUES
+(1, 1, 5, 5, 'Excellent phone!', '2025-01-12'),
+(2, 2, 12, 4, 'Very good performance', '2025-01-17'),
+(3, 3, 8, 5, 'Amazing sound quality', '2025-01-21'),
+(4, 6, 19, 4, 'Comfortable shoes', '2025-01-26'),
+(5, 7, 7, 3, 'Looks nice but average quality', '2025-02-02'),
+(6, 8, 3, 4, 'Good jacket for winter', '2025-02-06'),
+(7, 9, 15, 5, 'Perfect fit jeans', '2025-02-13'),
+(8, 10, 22, 4, 'Stylish sunglasses', '2025-02-19'),
+(9, 11, 30, 5, 'Dining table is sturdy', '2025-02-25'),
+(10, 12, 2, 5, 'Very comfortable sofa', '2025-03-01'),
+(11, 13, 28, 3, 'Fan is okay, bit noisy', '2025-03-08'),
+(12, 14, 10, 4, 'Bright light, good for home', '2025-03-14'),
+(13, 15, 33, 5, 'Microwave works perfectly', '2025-03-20'),
+(14, 16, 16, 5, 'Inspirational book', '2025-03-25'),
+(15, 17, 9, 4, 'Good read', '2025-04-02'),
+(16, 18, 18, 3, 'Decent but not great', '2025-04-10'),
+(17, 19, 24, 5, 'Motivational story', '2025-04-15'),
+(18, 20, 6, 4, 'Useful for coding', '2025-04-22'),
+(19, 21, 20, 5, 'Best cricket bat', '2025-05-01'),
+(20, 22, 1, 4, 'Nice football', '2025-05-07'),
+(21, 23, 13, 5, 'Excellent racket', '2025-05-15'),
+(22, 24, 27, 4, 'Good quality table tennis set', '2025-05-20'),
+(23, 25, 36, 5, 'Great dumbbells', '2025-06-01'),
+(24, 26, 11, 5, 'Smart watch is very good', '2025-06-08'),
+(25, 27, 25, 4, 'Nice design', '2025-06-15'),
+(26, 28, 32, 5, 'Amazing speaker', '2025-07-01'),
+(27, 29, 40, 4, 'Good backup power bank', '2025-07-10'),
+(28, 30, 21, 5, 'Excellent camera quality', '2025-07-18'),
+(29, 31, 17, 5, 'Kurti is beautiful', '2025-08-01'),
+(30, 32, 4, 4, 'Shirt quality is nice', '2025-08-15'),
+(31, 33, 12, 5, 'Lovely saree', '2025-08-20'),
+(32, 34, 29, 4, 'Nice wall clock', '2025-08-25'),
+(33, 35, 8, 5, 'Comfortable study chair', '2025-09-01'),
+(34, 5, 19, 4, 'Good laptop', '2025-09-05'),
+(35, 2, 14, 3, 'Overpriced but works fine', '2025-09-10'),
+(36, 6, 28, 5, 'Shoes are perfect', '2025-09-15'),
+(37, 3, 22, 4, 'Nice headphones', '2025-09-20'),
+(38, 7, 33, 5, 'Stylish sneakers', '2025-09-25'),
+(39, 8, 9, 4, 'Good jacket overall', '2025-09-28'),
+(40, 9, 1, 5, 'Jeans fit perfectly', '2025-09-30');
+
